@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="계속 탐구하는 백엔드 개발자 우승명의 포트폴리오">
+    <title>우승명 | 백엔드 개발자 포트폴리오</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip" href="#about">본문으로 건너뛰기</a>
+
+    <header class="nav">
+        <a href="#about" class="logo">우승명<span>.</span></a>
+        <nav aria-label="주요 메뉴">
+            <a href="#about" data-link>소개</a>
+            <a href="#projects" data-link>프로젝트</a>
+            <button id="theme" class="theme" type="button" aria-label="다크/라이트 모드 전환">◐</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" class="about">
+            <p class="eyebrow"><i></i> Backend Developer</p>
+            <h1>
+                계속 <em>탐구하는</em><br>
+                백엔드 개발자,<br>
+                우승명입니다.
+            </h1>
+            <p class="lead">안녕하세요. 문제의 원인을 끝까지 파고들어 해결하는 개발자가 되기 위해 계속 공부하고 있습니다.</p>
+            <div class="cta">
+                <a href="#projects" class="btn">프로젝트 보러가기 <span aria-hidden="true">↓</span></a>
+            </div>
+        </section>
+
+        <section id="projects" class="projects">
+            <p class="eyebrow"><i></i> Projects</p>
+            <h2>만든 것, 그리고 배운 것</h2>
+
+            <article class="project">
+                <header class="project-head">
+                    <div>
+                        <h3>개인 간 경매 플랫폼</h3>
+                        <p class="desc">가상 포인트로 거래하는 개인 간 경매 플랫폼. 즉시 구매가 가능하며 입찰 순간에 포인트가 묶이고 구매확정 후에 판매자에게 정산되는 구조입니다.</p>
+                    </div>
+                    <ul class="tags" aria-label="사용 기술">
+                        <li>JWT</li>
+                        <li>Redis</li>
+                    </ul>
+                </header>
+
+                <div class="bento">
+                    <div class="cell role">
+                        <h4>맡은 역할 <small>팀원</small></h4>
+                        <ul>
+                            <li>회원 관리</li>
+                            <li>로그인</li>
+                            <li>토큰 재발급 · 로그아웃</li>
+                            <li>중복 확인 및 수정</li>
+                            <li>회원 탈퇴</li>
+                        </ul>
+                    </div>
+
+                    <div class="cell result">
+                        <h4>성과</h4>
+                        <p class="big">재로그인 없이<br>계속 사용</p>
+                        <p>refresh 토큰 회전으로 재로그인 없이 사용 가능하도록 만들었습니다.</p>
+                    </div>
+
+                    <div class="cell trouble">
+                        <h4>트러블 슈팅</h4>
+                        <div class="flow">
+                            <div class="step">
+                                <b class="label problem">문제</b>
+                                <p>refresh 토큰을 서버에 저장하지 않는 JWT여서, 재발급하거나 로그아웃해도 이전 토큰을 <strong>7일 동안 그대로 사용</strong>할 수 있었습니다.</p>
+                            </div>
+                            <div class="step">
+                                <b class="label solve">해결</b>
+                                <p>리프레시 토큰을 <strong>Redis에 저장</strong>하고, 재발급할 때 꺼내면서 <strong>지우도록</strong> 만들었습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cell retro">
+                        <h4>회고</h4>
+                        <p>내 정보 수정이 포인트 잔액을 덮어쓸 수 있다는 것을 코드 리뷰를 통해 알게 되었습니다. 엔티티 내용을 수정할 때는 <strong>동시성 문제</strong>를 따져봐야 한다는 것을 배웠습니다.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>© 2026 우승명 · Backend Developer</footer>
+
+    <script>
+        // 다크/라이트 전환 (선택값 저장)
+        const root = document.documentElement;
+        const saved = localStorage.getItem('theme');
+        if (saved) root.dataset.theme = saved;
+        document.getElementById('theme').addEventListener('click', () => {
+            const dark = root.dataset.theme
+                ? root.dataset.theme === 'dark'
+                : matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.theme = dark ? 'light' : 'dark';
+            localStorage.setItem('theme', root.dataset.theme);
+        });
+
+        // 스크롤 위치에 따라 메뉴 강조
+        const links = document.querySelectorAll('[data-link]');
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main section').forEach(s => io.observe(s));
+
+        // 등장 애니메이션
+        const rv = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
+        }), { threshold: .15 });
+        document.querySelectorAll('.cell, .project-head').forEach(el => { el.classList.add('reveal'); rv.observe(el); });
+    </script>
+</body>
+</html>
