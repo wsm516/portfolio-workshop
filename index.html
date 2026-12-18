@@ -50,6 +50,20 @@
                     </ul>
                 </header>
 
+                <figure class="shot">
+                    <button type="button" class="shot-btn" aria-label="프로젝트 화면 크게 보기">
+                        <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <img src="images/img.png" alt="경매 상품 상세 화면. 왼쪽은 입찰자 화면, 오른쪽은 다른 사용자(구경꾼) 화면" width="1600" height="633" loading="lazy">
+                        <span class="zoom" aria-hidden="true">🔍 크게 보기</span>
+                    </button>
+                    <figcaption>같은 경매 상품을 보는 입찰자와 구경꾼의 화면 비교</figcaption>
+                </figure>
+
+                <dialog id="lightbox" aria-label="프로젝트 화면 확대">
+                    <button type="button" class="close" aria-label="닫기">✕</button>
+                    <img src="images/img.png" alt="경매 상품 상세 화면 확대">
+                </dialog>
+
                 <div class="bento">
                     <div class="cell role">
                         <h4>맡은 역할 <small>팀원</small></h4>
@@ -117,11 +131,16 @@
         }, { rootMargin: '-45% 0px -50% 0px' });
         document.querySelectorAll('main section').forEach(s => io.observe(s));
 
+        // 이미지 확대 (클릭 / ESC / 바깥 클릭으로 닫기)
+        const box = document.getElementById('lightbox');
+        document.querySelector('.shot-btn').addEventListener('click', () => box.showModal());
+        box.addEventListener('click', () => box.close());
+
         // 등장 애니메이션
         const rv = new IntersectionObserver(es => es.forEach(e => {
             if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
         }), { threshold: .15 });
-        document.querySelectorAll('.cell, .project-head').forEach(el => { el.classList.add('reveal'); rv.observe(el); });
+        document.querySelectorAll('.cell, .project-head, .shot').forEach(el => { el.classList.add('reveal'); rv.observe(el); });
     </script>
 </body>
 </html>
